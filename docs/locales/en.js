@@ -104,6 +104,8 @@ globalThis.FANGAME_EN = {
   "faq.data.summary": "What data is sent?",
   "faq.data.bodyBefore": "The catalogue, the downloads and the optional features, such as the player account or the sync with your Google Drive, need to talk to their services. Check what data each feature uses in the",
   "faq.data.bodyLink": "privacy policy",
+  "faq.antivirus.summary": "Windows says fangame-launcher.exe is missing or my antivirus blocks it",
+  "faq.antivirus.body": "The installers are not signed yet, so Windows Defender or other antivirus software may quarantine or delete the launcher by mistake. Open Windows Security → Virus & threat protection → Protection history, restore fangame-launcher.exe and choose “Allow on device”. Then add the %LOCALAPPDATA%\\Fangame Launcher folder to the exclusions. If the file is already gone, run the installer again: it reinstalls the launcher and recreates the Start menu shortcut. If you use another antivirus, look for the file in its quarantine or history. Quarantined files that are not the launcher may belong to a game; check their names before restoring them.",
   "faq.publish.summary": "How do I publish my game?",
   "faq.publish.body": "Visit the makers portal to create your game page and publish its versions.",
 
