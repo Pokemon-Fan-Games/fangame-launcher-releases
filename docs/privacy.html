@@ -35,7 +35,7 @@
   <section>
     <p class="eyebrow" data-i18n="privacy.eyebrow">Privacidad</p>
     <h1 data-i18n="privacy.heading">Política de privacidad</h1>
-    <p class="mute" data-i18n="privacy.updated">Última actualización: 2026-11-27</p>
+    <p class="mute" data-i18n="privacy.updated">Última actualización: 2026-11-30</p>
     <p class="lead left" data-i18n="privacy.intro">Fangame Launcher es una aplicación para escritorio (Windows, Linux y macOS) y Android para descargar y jugar fangames.</p>
 
     <h2 data-i18n="privacy.data.title">Qué datos usa</h2>
@@ -82,7 +82,7 @@
     <p data-i18n="privacy.discord.beta">Las betas privadas requieren además el permiso explícito del maker, desactivado por defecto. Mientras se ejecuta una beta privada, el launcher consulta el catálogo autenticado del backend al iniciar y aproximadamente cada minuto para confirmar ese permiso, incluso si el jugador tiene la presencia desactivada. Si no puede confirmarlo, no publica la beta. Una revocación puede tardar aproximadamente un minuto más el tiempo de la petición en detectarse. El token de jugador solo se envía al backend, nunca a Discord.</p>
 
     <h2 data-i18n="privacy.video.title">Vídeos y servicios externos</h2>
-    <p data-i18n="privacy.video.body">Las fichas de juegos pueden incluir vídeos de YouTube. En el launcher, al pasar el cursor sobre el control de reproducción de un vídeo o enfocarlo con el teclado, se precargan el reproductor y la API de YouTube; esto inicia una conexión e intercambio de datos básicos con YouTube antes de que pulses reproducir. El vídeo no empieza hasta que activas el control. En la web pública, el reproductor solo se carga cuando pulsas reproducir. El reproductor incrustado (youtube-nocookie.com) se rige por la política de privacidad de Google. El servidor del catálogo solo contacta con IGDB/Twitch cuando un maker usa la importación opcional de metadatos, nunca en nombre de los jugadores.</p>
+    <p data-i18n="privacy.video.body">Las fichas de juegos pueden incluir vídeos de YouTube. En el launcher, al pasar el cursor sobre el control de reproducción de un vídeo o enfocarlo con el teclado, se precargan el reproductor y la API de YouTube; esto inicia una conexión e intercambio de datos básicos con YouTube antes de que pulses reproducir. El vídeo no empieza hasta que activas el control. En las builds empaquetadas de Linux y macOS, el reproductor se carga a través de una página del servidor del catálogo (/embed/youtube/…), porque YouTube exige un origen http(s) que esas builds no tienen: cada precarga del reproductor envía una petición a ese servidor, cuya infraestructura de alojamiento puede registrar la dirección IP y el user-agent en sus logs de acceso, como con cualquier otra petición. Esa página solo contiene el reproductor y no guarda datos adicionales. El botón «Ver en YouTube» abre el vídeo en el navegador del sistema. En la web pública, el reproductor solo se carga cuando pulsas reproducir. El reproductor incrustado (youtube-nocookie.com) se rige por la política de privacidad de Google. El servidor del catálogo solo contacta con IGDB/Twitch cuando un maker usa la importación opcional de metadatos, nunca en nombre de los jugadores.</p>
 
     <h2 data-i18n="privacy.google.title">Acceso a Google</h2>
     <ul>

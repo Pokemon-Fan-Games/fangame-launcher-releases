@@ -1,6 +1,6 @@
 # Política de privacidad / Privacy Policy
 
-_Última actualización / Last updated: 2026-11-27_
+_Última actualización / Last updated: 2026-11-30_
 
 ## Español
 
@@ -58,7 +58,7 @@ Las betas privadas requieren además el permiso explícito del maker, desactivad
 
 ### Vídeos y servicios externos
 
-Las fichas de juegos pueden incluir vídeos de YouTube. En el launcher, al pasar el cursor sobre el control de reproducción de un vídeo o enfocarlo con el teclado, se precargan el reproductor y la API de YouTube; esto inicia una conexión e intercambio de datos básicos con YouTube antes de que pulses reproducir. El vídeo no empieza hasta que activas el control. En la web pública, el reproductor solo se carga cuando pulsas reproducir. El reproductor incrustado (`youtube-nocookie.com`) se rige por la [política de privacidad de Google](https://policies.google.com/privacy). El servidor del catálogo solo contacta con IGDB/Twitch cuando un maker usa la importación opcional de metadatos, nunca en nombre de los jugadores.
+Las fichas de juegos pueden incluir vídeos de YouTube. En el launcher, al pasar el cursor sobre el control de reproducción de un vídeo o enfocarlo con el teclado, se precargan el reproductor y la API de YouTube; esto inicia una conexión e intercambio de datos básicos con YouTube antes de que pulses reproducir. El vídeo no empieza hasta que activas el control. En las builds empaquetadas de Linux y macOS, el reproductor se carga a través de una página del servidor del catálogo (`/embed/youtube/…`), porque YouTube exige un origen http(s) que esas builds no tienen: cada precarga del reproductor envía una petición a ese servidor, cuya infraestructura de alojamiento puede registrar la dirección IP y el user-agent en sus logs de acceso, como con cualquier otra petición. Esa página solo contiene el reproductor y no guarda datos adicionales. El botón «Ver en YouTube» abre el vídeo en el navegador del sistema. En la web pública, el reproductor solo se carga cuando pulsas reproducir. El reproductor incrustado (`youtube-nocookie.com`) se rige por la [política de privacidad de Google](https://policies.google.com/privacy). El servidor del catálogo solo contacta con IGDB/Twitch cuando un maker usa la importación opcional de metadatos, nunca en nombre de los jugadores.
 
 ### Acceso a Google
 
@@ -132,7 +132,7 @@ Private betas also require the maker's explicit permission, disabled by default.
 
 ### Videos and external services
 
-Game pages may include YouTube videos. In the launcher, hovering over or keyboard-focusing a video's play control preloads the YouTube player and API; this contacts YouTube and shares basic data before you press play. The video does not start until you activate the control. On the public website, the player loads only when you press play. The embedded player (`youtube-nocookie.com`) is subject to Google's [Privacy Policy](https://policies.google.com/privacy). The catalogue server contacts IGDB/Twitch only when a maker uses the optional metadata import, never on behalf of players.
+Game pages may include YouTube videos. In the launcher, hovering over or keyboard-focusing a video's play control preloads the YouTube player and API; this contacts YouTube and shares basic data before you press play. The video does not start until you activate the control. In packaged Linux and macOS builds, the player loads through a page on the catalogue server (`/embed/youtube/…`) because YouTube requires an http(s) origin those builds do not have: each player preload sends a request to that server, whose hosting infrastructure may record the IP address and user-agent in its access logs, as with any other request. That page contains only the player and stores no additional data. The “Watch on YouTube” button opens the video in the system browser. On the public website, the player loads only when you press play. The embedded player (`youtube-nocookie.com`) is subject to Google's [Privacy Policy](https://policies.google.com/privacy). The catalogue server contacts IGDB/Twitch only when a maker uses the optional metadata import, never on behalf of players.
 
 ### Google access
 
