@@ -15,7 +15,6 @@ globalThis.FANGAME_EN = {
   "footer.changelog": "Changelog",
   "footer.home": "Home",
   "changelog.title": "Release changelog · Fangame Launcher",
-  "changelog.eyebrow": "Launcher releases",
   "changelog.heading": "Release changelog",
   "changelog.intro": "See what changed in each launcher release.",
   "changelog.loading": "Loading changelog…",
@@ -23,7 +22,6 @@ globalThis.FANGAME_EN = {
   "changelog.error": "We could not load the changelog.",
   "lang.group": "Language",
 
-  "hero.eyebrow": "For players and fan game makers",
   "hero.title": "All your fan games in one place.",
   "hero.lead": "Discover fan games, download their versions and organise your library. Manage updates and save backups from the launcher.",
   "hero.ctaSecondary": "See features",
@@ -32,8 +30,6 @@ globalThis.FANGAME_EN = {
   "hero.caption": "Your library: downloaded games, their versions and controls to open them.",
   "hero.imageAlt": "Fangame Launcher library with downloaded games, their versions and controls to open them",
   "hero.imageLink": "Enlarge library screenshot",
-
-  "features.eyebrow": "Features",
   "features.title": "Fewer folders, more play.",
   "features.find.title": "Find your next game",
   "features.find.body": "Search by name, with or without accents, and combine filters by creator, theme, tag and complete or incomplete. Read the description and enlarge the maker's screenshots without leaving the app.",
@@ -51,8 +47,6 @@ globalThis.FANGAME_EN = {
   "features.community.body": "Make your profile public, follow other players, and show your games and verified achievements. Equip avatars earned by completing games or unlocking achievements.",
   "features.android.title": "Play on Android",
   "features.android.body": "Download games to a folder you choose and open them with NaviaXP. Check play time and manage your saves from the launcher.",
-
-  "screens.eyebrow": "App screenshots",
   "screens.title": "From the catalogue to your library.",
   "screens.lead": "Real screenshots of the launcher. Select an image to view it at full size.",
   "screens.catalog.title": "Catalogue",
@@ -67,8 +61,6 @@ globalThis.FANGAME_EN = {
   "screens.settings.body": "Choose your preferences, manage your account and configure achievement alerts.",
   "screens.settings.alt": "Settings with launcher news, optional account, language and accent preferences, and achievement alerts",
   "screens.settings.link": "Enlarge settings screenshot",
-
-  "makers.eyebrow": "For makers",
   "makers.title": "Publish your fan game.",
   "makers.lead": "Manage your game and its versions from the makers portal. Schedule a release, invite testers to private betas and check downloads and updates separately, broken down by version and system.",
   "makers.cta": "Open the makers portal",
@@ -98,10 +90,8 @@ globalThis.FANGAME_EN = {
 
   "common.soon": "Coming soon",
   "download.soon": "Downloads for Windows, Linux, macOS and Android are not available yet.",
-  "download.eyebrow": "Download",
   "download.title": "Coming soon.",
 
-  "faq.eyebrow": "FAQ",
   "faq.title": "Frequently asked questions",
   "faq.free.summary": "Is it free?",
   "faq.free.body": "Yes. Downloading and using the launcher is free for players. For makers, uploading and publishing your games is free too.",
@@ -122,7 +112,6 @@ globalThis.FANGAME_EN = {
   "viewer.close": "Close",
 
   "privacy.title": "Privacy policy · Fangame Launcher",
-  "privacy.eyebrow": "Privacy",
   "privacy.heading": "Privacy policy",
   "privacy.updated": "Last updated: 2026-12-08",
   "privacy.intro": "Fangame Launcher is an application for desktop (Windows, Linux and macOS) and Android for downloading and playing fan games.",
@@ -178,7 +167,6 @@ globalThis.FANGAME_EN = {
 
   "api.title": "Public API · Fangame Launcher",
   "api.meta": "Documentation for the read-only public API of the Fangame Launcher catalogue: games, versions and development state.",
-  "api.eyebrow": "Public API",
   "api.heading": "Public catalogue API",
   "api.intro": "Read-only, unauthenticated access to the catalogue: games, published versions and development state. Every response is JSON.",
   "api.toc": "On this page",

@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
   <title data-i18n-title="privacy.title">Política de privacidad · Fangame Launcher</title>
   <meta name="description" data-i18n-content="meta.description" content="Política de privacidad de Fangame Launcher: qué datos usa la aplicación y cómo controlarlos.">
   <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
   <script>
@@ -33,7 +35,6 @@
 
 <main id="main" class="prose-page">
   <section>
-    <p class="eyebrow" data-i18n="privacy.eyebrow">Privacidad</p>
     <h1 data-i18n="privacy.heading">Política de privacidad</h1>
     <p class="mute" data-i18n="privacy.updated">Última actualización: 2026-12-08</p>
     <p class="lead left" data-i18n="privacy.intro">Fangame Launcher es una aplicación para escritorio (Windows, Linux y macOS) y Android para descargar y jugar fangames.</p>
@@ -109,11 +110,13 @@
 </main>
 
 <footer>
-  <span>© Fangame Launcher</span>
-  <a href="https://github.com/Pokemon-Fan-Games/fangame-launcher-releases">GitHub</a>
-  <a href="changelog.html" data-lang-link="changelog.html" data-i18n="footer.changelog">Novedades</a>
-  <a href="api.html" data-lang-link="api.html" data-i18n="footer.api">API</a>
-  <a href="index.html" data-lang-link="index.html" data-i18n="footer.home">Inicio</a>
+  <div class="footer-inner">
+    <span>© Fangame Launcher</span>
+    <a href="https://github.com/Pokemon-Fan-Games/fangame-launcher-releases">GitHub</a>
+    <a href="changelog.html" data-lang-link="changelog.html" data-i18n="footer.changelog">Novedades</a>
+    <a href="api.html" data-lang-link="api.html" data-i18n="footer.api">API</a>
+    <a href="index.html" data-lang-link="index.html" data-i18n="footer.home">Inicio</a>
+  </div>
 </footer>
 <script src="i18n.js"></script>
 </body>

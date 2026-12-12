@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
   <title data-i18n-title="meta.title">Fangame Launcher: descarga, organiza y juega fangames</title>
   <meta name="description" data-i18n-content="meta.description" content="Launcher para descubrir y descargar fangames, organizar sus versiones y gestionar copias de partidas en Windows, Linux, macOS y Android.">
   <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
   <script>
@@ -40,12 +42,11 @@
 
 <main id="main">
   <section class="hero">
-    <p class="eyebrow" data-i18n="hero.eyebrow">Para jugadores y makers de fangames</p>
     <h1 data-i18n="hero.title">Todos tus fangames en un solo lugar.</h1>
     <p class="lead" data-i18n="hero.lead">Descubre fangames, descarga sus versiones y organiza tu biblioteca. Gestiona las actualizaciones y las copias de partidas desde el launcher.</p>
     <div class="actions">
       <span class="btn soon" data-i18n="common.soon">Próximamente</span>
-      <a class="btn outline" href="#funciones" data-i18n="hero.ctaSecondary">Ver funciones</a>
+      <a class="btn primary" href="#funciones" data-i18n="hero.ctaSecondary">Ver funciones</a>
       <a class="btn ghost" href="changelog.html" data-lang-link="changelog.html" data-i18n="hero.ctaChangelog">Ver novedades</a>
     </div>
     <p class="mute" id="cta-note" data-i18n="hero.platforms">Las descargas para Windows, Linux, macOS y Android aún no están disponibles.</p>
@@ -58,22 +59,20 @@
   </section>
 
   <section id="funciones">
-    <p class="eyebrow" data-i18n="features.eyebrow">Funciones</p>
     <h2 data-i18n="features.title">Menos carpetas, más jugar.</h2>
-    <div class="grid">
-      <article class="card"><h3 data-i18n="features.find.title">Encuentra tu próximo juego</h3><p data-i18n="features.find.body">Busca por nombre, con o sin acentos, y combina filtros por creador, temática, etiqueta y completo o incompleto. Consulta la descripción y amplía las capturas del maker sin salir de la app.</p></article>
-      <article class="card"><h3 data-i18n="features.updates.title">Descargas y versiones</h3><p data-i18n="features.updates.body">El launcher verifica las descargas con SHA-256 y organiza cada versión en su propia carpeta. Si activas las actualizaciones automáticas, solo descarga versiones compatibles con las partidas y el idioma.</p></article>
-      <article class="card"><h3 data-i18n="features.saves.title">Copias de partidas</h3><p data-i18n="features.saves.body">Abre la carpeta de partidas, consulta y restaura copias, o sincroniza con tu Google Drive de forma opcional. La cobertura depende de la ubicación declarada por el maker y del motor usado para ejecutar el juego.</p></article>
-      <article class="card"><h3 data-i18n="features.offline.title">Tu biblioteca, también sin red</h3><p data-i18n="features.offline.body">Abre los juegos públicos que ya descargaste aunque falle el catálogo y personaliza las portadas de tu biblioteca.</p></article>
-      <article class="card"><h3 data-i18n="features.run.title">Opciones de ejecución</h3><p data-i18n="features.run.body">Usa las versiones nativas disponibles. En Linux, los juegos de Windows compatibles pueden ejecutarse con Proton-GE; en macOS, con Wine gestionado por el launcher. La compatibilidad depende de cada juego.</p></article>
-      <article class="card"><h3 data-i18n="features.news.title">Novedades dentro de la app</h3><p data-i18n="features.news.body">Consulta las novedades del launcher desde Configuración y las notas que el maker incluya al actualizar un juego. Refresca el catálogo para ver nuevas publicaciones sin reiniciar.</p></article>
-      <article class="card"><h3 data-i18n="features.community.title">Perfiles y logros</h3><p data-i18n="features.community.body">Haz público tu perfil, sigue a otros jugadores y muestra tus juegos y logros verificados. Equipa avatares que consigues al completar juegos o desbloquear logros.</p></article>
-      <article class="card"><h3 data-i18n="features.android.title">Juega en Android</h3><p data-i18n="features.android.body">Descarga los juegos en la carpeta que elijas y ábrelos con NaviaXP. Consulta el tiempo de juego y gestiona tus partidas desde el launcher.</p></article>
-    </div>
+    <ul class="features">
+      <li><h3 data-i18n="features.find.title">Encuentra tu próximo juego</h3><p data-i18n="features.find.body">Busca por nombre, con o sin acentos, y combina filtros por creador, temática, etiqueta y completo o incompleto. Consulta la descripción y amplía las capturas del maker sin salir de la app.</p></li>
+      <li><h3 data-i18n="features.updates.title">Descargas y versiones</h3><p data-i18n="features.updates.body">El launcher verifica las descargas con SHA-256 y organiza cada versión en su propia carpeta. Si activas las actualizaciones automáticas, solo descarga versiones compatibles con las partidas y el idioma.</p></li>
+      <li><h3 data-i18n="features.saves.title">Copias de partidas</h3><p data-i18n="features.saves.body">Abre la carpeta de partidas, consulta y restaura copias, o sincroniza con tu Google Drive de forma opcional. La cobertura depende de la ubicación declarada por el maker y del motor usado para ejecutar el juego.</p></li>
+      <li><h3 data-i18n="features.offline.title">Tu biblioteca, también sin red</h3><p data-i18n="features.offline.body">Abre los juegos públicos que ya descargaste aunque falle el catálogo y personaliza las portadas de tu biblioteca.</p></li>
+      <li><h3 data-i18n="features.run.title">Opciones de ejecución</h3><p data-i18n="features.run.body">Usa las versiones nativas disponibles. En Linux, los juegos de Windows compatibles pueden ejecutarse con Proton-GE; en macOS, con Wine gestionado por el launcher. La compatibilidad depende de cada juego.</p></li>
+      <li><h3 data-i18n="features.news.title">Novedades dentro de la app</h3><p data-i18n="features.news.body">Consulta las novedades del launcher desde Configuración y las notas que el maker incluya al actualizar un juego. Refresca el catálogo para ver nuevas publicaciones sin reiniciar.</p></li>
+      <li><h3 data-i18n="features.community.title">Perfiles y logros</h3><p data-i18n="features.community.body">Haz público tu perfil, sigue a otros jugadores y muestra tus juegos y logros verificados. Equipa avatares que consigues al completar juegos o desbloquear logros.</p></li>
+      <li><h3 data-i18n="features.android.title">Juega en Android</h3><p data-i18n="features.android.body">Descarga los juegos en la carpeta que elijas y ábrelos con NaviaXP. Consulta el tiempo de juego y gestiona tus partidas desde el launcher.</p></li>
+    </ul>
   </section>
 
   <section id="capturas">
-    <p class="eyebrow" data-i18n="screens.eyebrow">Capturas de la aplicación</p>
     <h2 data-i18n="screens.title">Del catálogo a tu biblioteca.</h2>
     <p data-i18n="screens.lead">Capturas reales del launcher. Selecciona una imagen para verla a tamaño original.</p>
     <div class="screens app-screens">
@@ -101,7 +100,6 @@
   <section id="makers">
     <div class="split">
       <div class="side">
-        <p class="eyebrow" data-i18n="makers.eyebrow">Para makers</p>
         <h2 data-i18n="makers.title">Publica tu fangame.</h2>
         <p class="lead left" data-i18n="makers.lead">Gestiona tu juego y sus versiones desde el portal de makers. Programa una publicación, invita a testers a betas privadas y consulta las descargas y actualizaciones por separado, con desglose por versión y sistema.</p>
         <a class="btn primary" href="https://makers-fangames-launcher.dpserver.es" data-i18n="makers.cta">Abre el portal de makers</a>
@@ -137,7 +135,6 @@
   </section>
 
   <section id="descargar">
-    <p class="eyebrow" data-i18n="download.eyebrow">Descargar</p>
     <h2 data-i18n="download.title">Próximamente.</h2>
     <p class="mute" data-i18n="download.soon">Las descargas para Windows, Linux, macOS y Android aún no están disponibles.</p>
     <div class="grid dl">
@@ -149,7 +146,6 @@
   </section>
 
   <section id="faq">
-    <p class="eyebrow" data-i18n="faq.eyebrow">Preguntas</p>
     <h2 data-i18n="faq.title">Preguntas frecuentes</h2>
     <details><summary data-i18n="faq.free.summary">¿Es gratis?</summary><p data-i18n="faq.free.body">Sí. Descargar y usar el launcher es gratis para los jugadores. Para los makers, subir y publicar sus juegos también es gratis.</p></details>
     <details><summary data-i18n="faq.saves.summary">¿Las copias funcionan con todos los juegos?</summary><p data-i18n="faq.saves.body">Dependen de la ubicación de partidas declarada por el maker y de la compatibilidad del motor. En macOS, el launcher utiliza su propio Wine gestionado para ejecutar los juegos de Windows compatibles. Conserva una copia manual antes de cambiar de motor o descargar una versión incompatible.</p></details>
@@ -161,11 +157,13 @@
 </main>
 
 <footer>
-  <span>© Fangame Launcher</span>
-  <a href="https://github.com/Pokemon-Fan-Games/fangame-launcher-releases">GitHub</a>
-  <a href="changelog.html" data-lang-link="changelog.html" data-i18n="footer.changelog">Novedades</a>
-  <a href="api.html" data-lang-link="api.html" data-i18n="footer.api">API</a>
-  <a href="privacy.html" data-lang-link="privacy.html" data-i18n="footer.privacy">Privacidad</a>
+  <div class="footer-inner">
+    <span>© Fangame Launcher</span>
+    <a href="https://github.com/Pokemon-Fan-Games/fangame-launcher-releases">GitHub</a>
+    <a href="changelog.html" data-lang-link="changelog.html" data-i18n="footer.changelog">Novedades</a>
+    <a href="api.html" data-lang-link="api.html" data-i18n="footer.api">API</a>
+    <a href="privacy.html" data-lang-link="privacy.html" data-i18n="footer.privacy">Privacidad</a>
+  </div>
 </footer>
 <dialog id="image-viewer" aria-label="Vista ampliada de la captura" data-i18n-aria="viewer.label">
   <button id="preview-close" class="btn" type="button" autofocus data-i18n="viewer.close">Cerrar</button>

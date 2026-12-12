@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
   <title data-i18n-title="api.title">API pública · Fangame Launcher</title>
   <meta name="description" data-i18n-content="api.meta" content="Documentación de la API pública de solo lectura del catálogo de Fangame Launcher: juegos, versiones y estado de desarrollo.">
   <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
   <script>
@@ -40,7 +42,6 @@
 
 <main id="main" class="prose-page api-page">
   <section>
-    <p class="eyebrow" data-i18n="api.eyebrow">API pública</p>
     <h1 data-i18n="api.heading">API pública del catálogo</h1>
     <p class="lead left" data-i18n="api.intro">Acceso de solo lectura y sin autenticación al catálogo: juegos, versiones publicadas y estado de desarrollo. Todas las respuestas son JSON.</p>
 
@@ -201,11 +202,13 @@ X-RateLimit-Reset: 1795283460</code></pre>
 </main>
 
 <footer>
-  <span>© Fangame Launcher</span>
-  <a href="https://github.com/Pokemon-Fan-Games/fangame-launcher-releases">GitHub</a>
-  <a href="changelog.html" data-lang-link="changelog.html" data-i18n="footer.changelog">Novedades</a>
-  <a href="index.html" data-lang-link="index.html" data-i18n="footer.home">Inicio</a>
-  <a href="privacy.html" data-lang-link="privacy.html" data-i18n="footer.privacy">Privacidad</a>
+  <div class="footer-inner">
+    <span>© Fangame Launcher</span>
+    <a href="https://github.com/Pokemon-Fan-Games/fangame-launcher-releases">GitHub</a>
+    <a href="changelog.html" data-lang-link="changelog.html" data-i18n="footer.changelog">Novedades</a>
+    <a href="index.html" data-lang-link="index.html" data-i18n="footer.home">Inicio</a>
+    <a href="privacy.html" data-lang-link="privacy.html" data-i18n="footer.privacy">Privacidad</a>
+  </div>
 </footer>
 <script src="i18n.js"></script>
 </body>
