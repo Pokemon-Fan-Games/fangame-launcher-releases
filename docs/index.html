@@ -27,6 +27,7 @@
     <nav aria-label="Principal" data-i18n-aria="nav.main">
       <a href="#funciones" data-i18n="nav.features">Funciones</a>
       <a href="#capturas" data-i18n="nav.screenshots">Capturas</a>
+      <a href="#juegos" id="nav-juegos" data-i18n="nav.games" hidden>Juegos</a>
       <a href="#makers" data-i18n="nav.makers">Makers</a>
       <a href="#descargar" data-i18n="nav.download">Descargar</a>
       <a href="#faq" data-i18n="nav.faq">Preguntas</a>
@@ -94,6 +95,15 @@
         </a>
         <figcaption><h3 data-i18n="screens.settings.title">Configuración</h3><p data-i18n="screens.settings.body">Elige tus preferencias y gestiona tu cuenta.</p></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section id="juegos" hidden>
+    <h2 data-i18n="games.title">Juegos del catálogo.</h2>
+    <p class="mute" data-i18n="games.lead">Se abren en el launcher. Si no lo tienes, descárgalo.</p>
+    <div class="grid games-grid" id="games-grid"></div>
+    <div class="games-more">
+      <button type="button" class="btn" id="games-more" data-i18n="games.more" hidden>Ver más</button>
     </div>
   </section>
 
@@ -172,5 +182,6 @@
 </dialog>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
+<script src="games.js"></script>
 </body>
 </html>

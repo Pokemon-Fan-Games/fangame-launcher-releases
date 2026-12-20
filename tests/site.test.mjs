@@ -52,6 +52,7 @@ test('cada clave usada en el sitio está traducida y no sobran claves', async ()
   }
   sources.push(await readFile(new URL('../docs/app.js', import.meta.url), 'utf8'));
   sources.push(await readFile(new URL('../docs/changelog.js', import.meta.url), 'utf8'));
+  sources.push(await readFile(new URL('../docs/games.js', import.meta.url), 'utf8'));
   const used = new Set();
   for (const source of sources) {
     for (const match of source.matchAll(/data-i18n(?:-alt|-aria|-title|-content)?="([^"]+)"/g)) used.add(match[1]);
