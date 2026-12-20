@@ -99,6 +99,30 @@ test('normalizeGame descarta juegos sin id válido o sin título', () => {
   assert.equal(api.normalizeGame({ ...rawGame, title: 42 }), null);
 });
 
+test('normalizeGame usa authors y, sin ellos, el maker recortado', () => {
+  const { api } = harness();
+  assert.equal(api.normalizeGame({ ...rawGame, authors: ['Ana', 'Luis'], maker: 'cuenta' }).makers, 'Ana, Luis');
+  assert.equal(api.normalizeGame({ ...rawGame, authors: [], maker: '  cuenta  ' }).makers, 'cuenta');
+  assert.equal(api.normalizeGame({ ...rawGame, authors: ['  ', 7], maker: 'cuenta' }).makers, 'cuenta');
+});
+
+test('normalizeGame deja makers vacío si no hay maker utilizable', () => {
+  const { api } = harness();
+  const base = { ...rawGame, authors: [] };
+  assert.equal(api.normalizeGame(base).makers, '');
+  assert.equal(api.normalizeGame({ ...base, maker: null }).makers, '');
+  assert.equal(api.normalizeGame({ ...base, maker: '' }).makers, '');
+  assert.equal(api.normalizeGame({ ...base, maker: '   ' }).makers, '');
+  assert.equal(api.normalizeGame({ ...base, maker: 42 }).makers, '');
+  assert.equal(api.normalizeGame({ ...base, maker: ['cuenta'] }).makers, '');
+});
+
+test('normalizeGame descarta un maker con forma de correo', () => {
+  const { api } = harness();
+  assert.equal(api.normalizeGame({ ...rawGame, authors: [], maker: 'dueno@example.com' }).makers, '');
+  assert.equal(api.normalizeGame({ ...rawGame, authors: [], maker: 'cuenta dueno@example.com' }).makers, '');
+});
+
 test('normalizeGame solo acepta portadas http(s) y respeta cover_adults_only', () => {
   const { api } = harness();
   assert.equal(api.normalizeGame({ ...rawGame, cover_url: 'javascript:alert(1)' }).cover, null);
@@ -148,6 +172,7 @@ test('buildCard inserta los textos de la API como texto, nunca como HTML', () =>
   assert.equal(title.textContent, '<img src=x onerror=alert(1)>');
   const maker = body.children[1].children.find(node => node.className === 'game-maker');
   assert.equal(maker.textContent, '<script>');
+  assert.equal(maker.title, '<script>');
   assert.doesNotMatch(script, /innerHTML/);
 });
 

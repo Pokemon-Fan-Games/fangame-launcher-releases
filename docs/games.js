@@ -8,6 +8,7 @@
   const PAGE_SIZE = 12;
   const LAUNCH_DELAY_MS = 1500;
   const ID_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
+  const EMAIL_PATTERN = /[^\s@]+@[^\s@]+/;
 
   function safeCoverUrl(value) {
     if (typeof value !== "string") return null;
@@ -25,6 +26,13 @@
     return ["complete", "demo", "beta", "announced"].includes(raw.status) ? raw.status : null;
   }
 
+  // Sin autores, el crédito de respaldo es el usuario de la cuenta propietaria; nunca un correo.
+  function fallbackMaker(raw) {
+    if (typeof raw.maker !== "string") return "";
+    const maker = raw.maker.trim();
+    return maker && !EMAIL_PATTERN.test(maker) ? maker : "";
+  }
+
   function normalizeGame(raw) {
     if (!raw || typeof raw !== "object") return null;
     const id = typeof raw.id === "string" ? raw.id : "";
@@ -37,7 +45,7 @@
       id,
       title,
       state: stateKey(raw),
-      makers: authors.join(", "),
+      makers: authors.length ? authors.join(", ") : fallbackMaker(raw),
       cover: raw.cover_adults_only === true ? null : safeCoverUrl(raw.cover_url),
     };
   }
@@ -124,6 +132,7 @@
       const maker = doc.createElement("span");
       maker.className = "game-maker";
       maker.textContent = game.makers;
+      maker.title = game.makers;
       meta.append(maker);
     }
     if (meta.children.length) body.append(meta);
