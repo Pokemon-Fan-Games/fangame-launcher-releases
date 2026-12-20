@@ -1,6 +1,6 @@
 // Catálogo público en la portada: rejilla de juegos con un solo botón por tarjeta.
 // El botón intenta abrir la ficha en el launcher (fangame://game/<id>); si la
-// página no pierde foco ni visibilidad en 1,5 s, el botón pasa a «Descargar» y
+// página no pierde foco ni visibilidad en 1,5 s, el botón pasa a «Conseguir la app» y
 // enlaza a #descargar. Si la API falla o no devuelve juegos, la sección entera
 // se oculta sin errores. Todo el texto de la API se inserta con textContent.
 (() => {
@@ -78,7 +78,7 @@
   }
 
   function downloadLabel() {
-    return FangameI18n.t("games.download", undefined, "Descargar");
+    return FangameI18n.t("games.download", undefined, "Conseguir la app");
   }
 
   function coverPlaceholder(game, doc) {

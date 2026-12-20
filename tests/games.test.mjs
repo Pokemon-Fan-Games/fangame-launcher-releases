@@ -223,7 +223,7 @@ function actionHarness(game = rawGame) {
   return { api, doc, win, timers, action, controller };
 }
 
-test('el botón intenta fangame://game/<id> y sin señales pasa a Descargar tras 1,5 s', () => {
+test('el botón intenta fangame://game/<id> y sin señales pasa a «Conseguir la app» tras 1,5 s', () => {
   const { doc, win, timers, action } = actionHarness();
   action.click();
   assert.equal(win.location.href, 'fangame://game/pokemon-axon');
@@ -232,7 +232,7 @@ test('el botón intenta fangame://game/<id> y sin señales pasa a Descargar tras
   const link = action.replacedWith;
   assert.equal(link.tag, 'a');
   assert.equal(link.href, '#descargar');
-  assert.equal(link.textContent, 'Descargar');
+  assert.equal(link.textContent, 'Conseguir la app');
   assert.equal(win.listeners.blur.length, 0);
   assert.equal(doc.listeners.visibilitychange.length, 0);
 });
@@ -257,7 +257,7 @@ test('visibilitychange visible no cuenta como salida', () => {
   assert.equal(action.replacedWith.tag, 'a');
 });
 
-test('un id inválido ofrece Descargar sin navegar', () => {
+test('un id inválido ofrece «Conseguir la app» sin navegar', () => {
   const { api, doc } = harness();
   const win = fakeWindow();
   const timers = fakeTimers();
