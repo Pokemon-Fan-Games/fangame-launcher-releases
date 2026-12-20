@@ -46,7 +46,7 @@ h3{font-size:var(--text-display-sm);color:var(--color-ink);margin:0 0 8px}
 .game-card h3{font-size:var(--text-body-md-strong);line-height:var(--leading-body-md-strong);margin:0;overflow-wrap:anywhere}
 .game-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;font-size:var(--text-body-sm)}
 .game-state{border:1px solid var(--color-hairline);border-radius:var(--radius-pill);padding:2px 10px;color:var(--color-body);font-size:var(--text-caption);line-height:var(--leading-caption)}
-.game-maker{color:var(--color-mute);overflow-wrap:anywhere}
+.game-maker{color:var(--color-mute);display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .game-action{display:block;width:100%;margin-top:auto;text-align:center;min-height:44px;font-family:var(--font-primary);cursor:pointer}
 .games-more{display:flex;justify-content:center;margin-top:24px}
 #games-more{background:var(--color-canvas-soft);font-family:var(--font-primary);cursor:pointer;min-height:44px}

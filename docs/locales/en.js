@@ -226,6 +226,7 @@ globalThis.FANGAME_EN = {
   "api.f.state": "<code>active</code>, <code>on_hold</code> or <code>abandoned</code>. A game with a public complete version is always <code>active</code>, even if the maker set another state.",
   "api.f.note": "The maker's note about the state. Empty when the state is <code>active</code>.",
   "api.f.authors": "Public credits provided by the maker, without duplicates or email addresses. May be empty.",
+  "api.f.maker": "Username of the account that owns the game. It is the fallback credit when <code>authors</code> is empty. Never an email address.",
   "api.f.languages": "ISO 639-1 language codes.",
   "api.f.tags": "Tag names.",
   "api.f.hours": "Estimated hours of content, or <code>null</code>.",
