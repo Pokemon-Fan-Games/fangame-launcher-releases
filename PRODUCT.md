@@ -14,24 +14,26 @@ web
 
 ## Product Purpose
 
-Presentar Fangame Launcher y entregar su descarga oficial: explicar qué hace, ofrecer el instalador que corresponde a cada sistema y arquitectura, enlazar al portal de makers y mantener accesibles las novedades, la documentación de la API y la política de privacidad. El éxito es que un visitante encuentre el archivo correcto para su sistema y entienda qué obtiene antes de instalarlo.
+Presentar Fangame Launcher y entregar su descarga oficial: explicar qué hace, ofrecer el instalador que corresponde a cada sistema y arquitectura, mostrar los juegos del catálogo público, enlazar al portal de makers y mantener accesibles las novedades, la documentación de la API y la política de privacidad. El éxito es que un visitante encuentre el archivo correcto para su sistema y entienda qué obtiene antes de instalarlo.
 
 ## Positioning
 
-Es la superficie pública de presentación y distribución del launcher, separada del portal de makers y del backend del catálogo. La página solo enlaza los instaladores adjuntos a las releases oficiales de este repositorio y muestra capturas reales de la aplicación.
+Es la superficie pública de presentación y distribución del launcher, separada del portal de makers y del backend del catálogo. La página enlaza los instaladores adjuntos a las releases oficiales de este repositorio, muestra capturas reales de la aplicación y lista los juegos del catálogo público con un acceso directo para abrirlos en el launcher.
 
 ## Operating Context
 
 - Sitio estático sin build: HTML, CSS y JS servidos desde `docs/` en GitHub Pages bajo fangames-launcher.dpserver.es.
 - Bilingüe ES/EN resuelto en el cliente, con español por defecto y preferencia recordada; las traducciones viven en `docs/locales/en.js`.
-- Navegación por secciones en la portada (funciones, capturas, makers, descargas, FAQ) más páginas de novedades, API y privacidad.
+- Navegación por secciones en la portada (funciones, capturas, juegos, makers, descargas, FAQ) más páginas de novedades, API y privacidad.
+- Juegos: la portada lista el catálogo público (`GET /api/v1/games/`, páginas de 12 con `cursor`) en tarjetas con portada, nombre, estado y maker. Un solo botón por tarjeta intenta abrir la ficha en el launcher (`fangame://game/<id>`, también en Android); si en 1,5 s la página no pierde foco ni visibilidad, el botón pasa a «Descargar» y enlaza a la sección de descargas. «Ver más» pagina con `next_cursor`. Si la API falla o devuelve vacío, la sección y su enlace de navegación se ocultan sin errores.
 - Novedades: `docs/releases/index.json` y notas Markdown por versión e idioma, renderizadas en el cliente.
 - La API documentada es de solo lectura y sin autenticación; el catálogo real vive en el backend del launcher.
 - Las descargas todavía no están publicadas: la página las anuncia como «Próximamente» y no muestra enlaces vivos.
 
 ## Capabilities and Constraints
 
-- Cuatro páginas y todos los assets en local; sin CDN ni fuentes externas.
+- Cuatro páginas y los assets de la web en local; sin CDN ni fuentes externas. Las portadas de la sección de juegos se sirven desde el servidor del catálogo.
+- La sección de juegos solo lee la API pública: no envía datos del visitante, no usa almacenamiento y escapa todo el texto recibido (sin `innerHTML`); las imágenes solo se cargan por http(s).
 - Tests con `node --test`: estáticos más navegador real sobre un servidor local, incluida la comprobación de que `docs/privacy.html` replica `PRIVACY`.
 - Capturas reales de la aplicación en `docs/assets/screenshots/` a 1600×900; no se generan mockups.
 - El copy evita superlativos, comparaciones y promesas que el launcher no cumpla.
