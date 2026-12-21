@@ -1,82 +1,93 @@
-/* Voltagent-Inspired design tokens */
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("assets/fonts/inter-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+/* Copia de fangame-launcher/design/tokens.css: el mismo sistema visual que el launcher.
+   Al cambiar los tokens allí, se copian aquí; solo cambia la ruta de las fuentes. */
+@import "./assets/fonts/fonts.css";
+
+:root,
+[data-theme="dark"] {
+  --bg: #0f1110; /* Fondo de la ventana. En claro es el blanco roto del logo. */
+  --surface: #181b1a; /* Paneles, tarjetas y barra lateral sobre bg. */
+  --surface-raised: #222624; /* Elementos seleccionados, hover de filas, campos de búsqueda. */
+  --ink: #f2f4f3; /* Texto principal sobre bg, surface y surface-raised. */
+  --ink-muted: #a2aaa6; /* Texto secundario (autor, tamaño, fechas) sobre bg y surface. ≥4.5:1 en ambos temas. */
+  --border: #2d322f; /* Divisores finos y bordes de tarjetas y paneles. */
+  --outline: #000000; /* El negro de la cruceta: disco y contornos del logo y de la portada sin arte. No se usa en botones ni tarjetas. */
+  --mint: #00d992; /* Acento Menta (por defecto). Pareja: lavender, como en el logo. */
+  --mint-deep: #007a52; /* Menta como texto sobre fondos claros (5:1 sobre bg claro). */
+  --lavender: #b89bff; /* Acento Morado. Pareja de mint en el logo; como acento principal, su pareja es mint. */
+  --lavender-deep: #6a46d9; /* Morado como texto sobre fondos claros. */
+  --blue: #69b8ff; /* Acento Azul. Pareja: amber (casi opuestos en la rueda de color). También es el color fijo del estado Beta. */
+  --blue-deep: #1866b4; /* Azul como texto sobre fondos claros. */
+  --amber: #ffc857; /* Acento Ámbar. Pareja: blue. También es el color fijo del estado Demo. */
+  --amber-deep: #8a5c00; /* Ámbar como texto sobre fondos claros. */
+  --coral: #ff8295; /* Acento Coral. Pareja: mint (casi opuestos en la rueda de color). */
+  --coral-deep: #b8324c; /* Coral como texto sobre fondos claros. */
+  --accent: var(--mint); /* Acento elegido por el usuario (Ajustes → color de acento): Instalar/Jugar, elemento activo, pestaña activa, foco. Con on-accent encima. Apunta a mint, lavender, blue, amber o coral. */
+  --accent-2: var(--lavender); /* Pareja del acento: Seguir/Siguiendo, novedades sin leer, contadores. Con on-accent encima. Menta→lavender, Morado→mint, Azul→amber, Ámbar→blue, Coral→mint. */
+  --accent-text: var(--mint); /* El acento como texto o icono sobre bg/surface: enlaces «Ver juego», «Actualizar», elemento activo. En claro apunta a la variante -deep. */
+  --accent-2-text: var(--lavender); /* La pareja como texto sobre bg/surface: «Siguiendo», «9 sin leer». En claro apunta a la variante -deep. */
+  --status-complete: var(--mint); /* Estado Completo. Fijo, no cambia con el acento. */
+  --status-beta: var(--blue); /* Estado Beta / En desarrollo. Fijo, como en el launcher actual. */
+  --status-demo: var(--amber); /* Estado Demo. Fijo. */
+  --stone: #c4cace; /* Gris de la cruceta: avisos neutros («Nuevo en el catálogo»), portadas sin arte. */
+  --on-accent: #0d0d0d; /* Texto e iconos sobre cualquier acento, pareja, estado o stone. Igual en ambos temas (≥8:1 con los cinco acentos). */
+  --danger: #ff6b6b; /* Errores de descarga, desinstalar. Como texto sobre bg/surface. */
+  --shadow-soft: 0 8px 24px rgba(0,0,0,0.45); /* La única elevación del sistema: tarjetas, paneles, botones flotantes y marcos de móvil. */
+}
+[data-theme="light"] {
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --surface-raised: #eef0ef;
+  --ink: #0d0d0d;
+  --ink-muted: #5a615e;
+  --border: #dde1df;
+  --outline: #0d0d0d;
+  --accent: var(--mint);
+  --accent-2: var(--lavender);
+  --accent-text: var(--mint-deep);
+  --accent-2-text: var(--lavender-deep);
+  --status-complete: var(--mint);
+  --status-beta: var(--blue);
+  --status-demo: var(--amber);
+  --danger: #c62828;
+  --shadow-soft: 0 8px 24px rgba(13,13,13,0.08);
 }
 :root {
-  --color-primary: #00d992;
-  --color-primary-soft: #2fd6a1;
-  --color-primary-deep: #10b981;
-  --color-on-primary: #101010;
-  --color-ink: #f2f2f2;
-  --color-ink-strong: #ffffff;
-  --color-body: #bdbdbd;
-  --color-mute: #8b949e;
-  --color-hairline: #3d3a39;
-  --color-hairline-soft: #b8b3b0;
-  --color-canvas: #101010;
-  --color-canvas-soft: #1a1a1a;
-  --color-canvas-text-soft: #f5f6f7;
-  --font-primary: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  --font-family-2: Inter, system-ui, -apple-system, sans-serif;
-  --font-family-3: SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;
-  --font-family-4: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --text-display-xl: 60px;
-  --leading-display-xl: 60px;
-  --tracking-display-xl: -0.65px;
-  --text-display-lg: 36px;
-  --leading-display-lg: 40px;
-  --tracking-display-lg: -0.9px;
-  --text-display-md: 24px;
-  --leading-display-md: 32px;
-  --tracking-display-md: -0.6px;
-  --text-display-sm: 20px;
-  --leading-display-sm: 28px;
-  --text-eyebrow-mono: 14px;
-  --leading-eyebrow-mono: 20px;
-  --tracking-eyebrow-mono: 2.52px;
-  --text-eyebrow-uppercase: 18px;
-  --leading-eyebrow-uppercase: 28px;
-  --tracking-eyebrow-uppercase: 0.45px;
-  --text-body-lg: 18px;
-  --leading-body-lg: 28px;
-  --text-body-md: 16px;
-  --leading-body-md: 26px;
-  --text-body-md-strong: 16px;
-  --leading-body-md-strong: 24px;
-  --text-body-sm: 14px;
-  --leading-body-sm: 20px;
-  --text-body-sm-strong: 14px;
-  --leading-body-sm-strong: 23px;
-  --text-caption: 12px;
-  --leading-caption: 16px;
-  --text-caption-strong: 12px;
-  --leading-caption-strong: 16px;
-  --text-code: 13px;
-  --leading-code: 18px;
-  --text-code-strong: 13px;
-  --leading-code-strong: 16px;
-  --text-button-md: 16px;
-  --leading-button-md: 24px;
-  --spacing-xxs: 2px;
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 12px;
-  --spacing-lg: 16px;
-  --spacing-xl: 20px;
-  --spacing-2xl: 24px;
-  --spacing-3xl: 32px;
-  --spacing-4xl: 40px;
-  --spacing-5xl: 48px;
-  --spacing-6xl: 64px;
-  --radius-none: 0px;
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-pill: 9999px;
-  --radius-full: 9999px;
+  --space-1: 4px; /* Separación icono–texto. */
+  --space-2: 8px; /* Huecos entre chips y etiquetas. */
+  --space-3: 12px; /* Padding de filas de lista. */
+  --space-4: 16px; /* Padding de tarjetas, gutter de rejilla. */
+  --space-6: 24px; /* Padding de paneles. */
+  --space-8: 32px; /* Separación entre secciones. */
+  --space-12: 48px; /* Márgenes del hero. */
+  --radius-sm: 6px; /* Chips, insignias, barras de progreso. */
+  --radius-md: 10px; /* Botones, campos, filas seleccionadas. */
+  --radius-lg: 16px; /* Tarjetas de juego y paneles. */
+  --radius-xl: 24px; /* Hero, paneles grandes y tarjetas destacadas. */
+  --radius-pill: 999px; /* Pastillas de filtro y botones píldora. */
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-display: 800 48px/52px var(--font-display); /* Título del juego en el hero. */
+  --text-h1: 700 32px/38px var(--font-display); /* Título de pantalla (Catálogo, Novedades, Mi perfil). */
+  --text-h2: 700 22px/28px var(--font-display); /* Títulos de sección y de fila. */
+  --text-body: 400 15px/22px var(--font-sans); /* Descripciones y notas de versión. */
+  --text-label: 600 13px/18px var(--font-sans); /* Botones, pestañas, nombres en listas. */
+  --text-caption: 500 12px/16px var(--font-sans); /* Metadatos: autor, tamaño, versión. */
+  --text-button-lg: 800 17px/24px var(--font-sans); /* Botón Jugar / Descargar principal. */
+  --text-mono: 500 12px/16px var(--font-mono); /* Versiones (v6.2.1), tamaños y velocidades de descarga. */
 }
+
+/* Acento elegido en Configuración → Apariencia y su pareja, como la menta y la lavanda del logo.
+   En tema claro el texto de color usa la variante -deep para mantener 4,5:1. */
+[data-accent="blue"] { --accent: var(--blue); --accent-2: var(--amber); --accent-text: var(--blue); --accent-2-text: var(--amber); }
+[data-accent="amber"] { --accent: var(--amber); --accent-2: var(--blue); --accent-text: var(--amber); --accent-2-text: var(--blue); }
+[data-accent="coral"] { --accent: var(--coral); --accent-2: var(--mint); --accent-text: var(--coral); --accent-2-text: var(--mint); }
+[data-accent="purple"] { --accent: var(--lavender); --accent-2: var(--mint); --accent-text: var(--lavender); --accent-2-text: var(--mint); }
+[data-theme="light"][data-accent="blue"] { --accent-text: var(--blue-deep); --accent-2-text: var(--amber-deep); }
+[data-theme="light"][data-accent="amber"] { --accent-text: var(--amber-deep); --accent-2-text: var(--blue-deep); }
+[data-theme="light"][data-accent="coral"] { --accent-text: var(--coral-deep); --accent-2-text: var(--mint-deep); }
+[data-theme="light"][data-accent="purple"] { --accent-text: var(--lavender-deep); --accent-2-text: var(--mint-deep); }
+
+/* El oscuro es el predeterminado; [data-theme="light"] va después para ganar con la misma especificidad. */
+:root, [data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }

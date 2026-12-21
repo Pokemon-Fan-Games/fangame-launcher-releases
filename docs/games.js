@@ -125,6 +125,8 @@
     if (label) {
       const chip = doc.createElement("span");
       chip.className = "game-state";
+      // The badge takes the launcher's colour for this state.
+      chip.setAttribute("data-state", game.state);
       chip.textContent = label;
       meta.append(chip);
     }
