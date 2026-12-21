@@ -1,11 +1,14 @@
 // Catálogo público en la portada: rejilla de juegos con un solo botón por tarjeta.
 // El botón intenta abrir la ficha en el launcher (fangame://game/<id>); si la
 // página no pierde foco ni visibilidad en 1,5 s, el botón pasa a «Conseguir la app» y
-// enlaza a #descargar. Si la API falla o no devuelve juegos, la sección entera
-// se oculta sin errores. Todo el texto de la API se inserta con textContent.
+// enlaza a #descargar. La API se recorre completa para ordenar por fecha de subida
+// (la más reciente primero) y «Ver más» pagina en el cliente de 12 en 12. Si la API
+// falla o no devuelve juegos, la sección entera se oculta sin errores. Todo el texto
+// de la API se inserta con textContent.
 (() => {
   const API_URL = "https://makers-fangames-launcher.dpserver.es/api/v1/games/";
   const PAGE_SIZE = 12;
+  const FETCH_LIMIT = 100;
   const LAUNCH_DELAY_MS = 1500;
   const ID_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
   const EMAIL_PATTERN = /[^\s@]+@[^\s@]+/;
@@ -33,6 +36,12 @@
     return maker && !EMAIL_PATTERN.test(maker) ? maker : "";
   }
 
+  function uploadTime(raw) {
+    if (typeof raw.updated_at !== "string") return null;
+    const time = Date.parse(raw.updated_at);
+    return Number.isFinite(time) ? time : null;
+  }
+
   function normalizeGame(raw) {
     if (!raw || typeof raw !== "object") return null;
     const id = typeof raw.id === "string" ? raw.id : "";
@@ -47,16 +56,29 @@
       state: stateKey(raw),
       makers: authors.length ? authors.join(", ") : fallbackMaker(raw),
       cover: raw.cover_adults_only === true ? null : safeCoverUrl(raw.cover_url),
+      updatedAt: uploadTime(raw),
     };
+  }
+
+  // Más reciente primero; sin fecha válida queda al final y los empates mantienen el orden de la API.
+  function sortByUpload(list) {
+    return [...list].sort((a, b) => {
+      const x = a.updatedAt ?? null;
+      const y = b.updatedAt ?? null;
+      if (x === y) return 0;
+      if (x === null) return 1;
+      if (y === null) return -1;
+      return y - x;
+    });
   }
 
   function deepLink(id) {
     return typeof id === "string" && ID_PATTERN.test(id) ? `fangame://game/${id}` : null;
   }
 
-  function listUrl(cursor) {
+  function listUrl(cursor, limit = PAGE_SIZE) {
     const url = new URL(API_URL);
-    url.searchParams.set("limit", String(PAGE_SIZE));
+    url.searchParams.set("limit", String(limit));
     if (cursor) url.searchParams.set("cursor", cursor);
     return url.href;
   }
@@ -200,8 +222,7 @@
     if (!section || !grid || !more) return;
 
     let games = [];
-    let cursor = null;
-    let loadingMore = false;
+    let shown = 0;
     const fallbackIds = new Set();
     // setTimeout exige this === window: se envuelve para poder pasarlo como objeto.
     const deps = { win: window, doc: document, timers: { setTimeout: (fn, ms) => setTimeout(fn, ms), clearTimeout: id => clearTimeout(id) } };
@@ -221,8 +242,15 @@
       }
     }
 
+    function renderNextPage() {
+      const next = games.slice(shown, shown + PAGE_SIZE);
+      renderCards(next, shown > 0);
+      shown += next.length;
+      more.hidden = shown >= games.length;
+    }
+
     async function fetchPage(cursorValue) {
-      const response = await fetch(listUrl(cursorValue), { headers: { Accept: "application/json" } });
+      const response = await fetch(listUrl(cursorValue, FETCH_LIMIT), { headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error("games");
       const data = await response.json();
       const results = Array.isArray(data && data.results) ? data.results : [];
@@ -230,14 +258,28 @@
       return { games: results.map(normalizeGame).filter(Boolean), next };
     }
 
+    async function fetchAll() {
+      const all = [];
+      const seen = new Set();
+      let cursorValue = null;
+      do {
+        const page = await fetchPage(cursorValue);
+        for (const game of page.games) {
+          if (seen.has(game.id)) continue;
+          seen.add(game.id);
+          all.push(game);
+        }
+        cursorValue = page.next;
+      } while (cursorValue);
+      return sortByUpload(all);
+    }
+
     async function load() {
       try {
-        const page = await fetchPage(null);
-        games = page.games;
-        cursor = page.next;
+        games = await fetchAll();
         if (!games.length) { hide(); return; }
-        renderCards(games, false);
-        more.hidden = !cursor;
+        shown = 0;
+        renderNextPage();
         section.hidden = false;
         if (navLink) navLink.hidden = false;
       } catch {
@@ -245,32 +287,18 @@
       }
     }
 
-    more.addEventListener("click", async () => {
-      if (!cursor || loadingMore) return;
-      loadingMore = true;
-      more.disabled = true;
-      try {
-        const page = await fetchPage(cursor);
-        const known = new Set(games.map(game => game.id));
-        const fresh = page.games.filter(game => !known.has(game.id));
-        games = games.concat(fresh);
-        cursor = page.next;
-        renderCards(fresh, true);
-      } catch {
-        cursor = null;
-      }
-      loadingMore = false;
-      more.disabled = false;
-      more.hidden = !cursor;
+    more.addEventListener("click", () => {
+      if (shown >= games.length) return;
+      renderNextPage();
     });
 
     FangameI18n.onChange(() => {
-      if (!section.hidden) renderCards(games, false);
+      if (!section.hidden) renderCards(games.slice(0, shown), false);
     });
 
     load();
   }
 
-  globalThis.FangameGames = { safeCoverUrl, stateKey, normalizeGame, deepLink, listUrl, buildCard, attachAction, launchWatch };
+  globalThis.FangameGames = { safeCoverUrl, stateKey, normalizeGame, sortByUpload, deepLink, listUrl, buildCard, attachAction, launchWatch };
   if (typeof document !== "undefined" && typeof fetch === "function") init();
 })();

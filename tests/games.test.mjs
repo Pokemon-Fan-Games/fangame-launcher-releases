@@ -80,14 +80,28 @@ const rawGame = {
 };
 
 // --- Normalización y datos ----------------------------------------------
-test('normalizeGame conserva id, título, estado, makers y portada http(s)', () => {
+test('normalizeGame conserva id, título, estado, makers, portada http(s) y fecha de subida', () => {
   const { api } = harness();
-  const game = api.normalizeGame(rawGame);
+  const raw = { ...rawGame, updated_at: '2026-12-20T20:30:43.606622+00:00' };
+  const game = api.normalizeGame(raw);
   assert.equal(game.id, 'pokemon-axon');
   assert.equal(game.title, 'Pokémon Axón');
   assert.equal(game.state, 'beta');
   assert.equal(game.makers, 'Jorgefptdc');
   assert.equal(game.cover, rawGame.cover_url);
+  assert.equal(game.updatedAt, Date.parse(raw.updated_at));
+  assert.equal(api.normalizeGame({ ...raw, updated_at: 'no-es-fecha' }).updatedAt, null);
+  assert.equal(api.normalizeGame({ ...raw, updated_at: undefined }).updatedAt, null);
+});
+
+test('sortByUpload deja primero la fecha más reciente y al final las inválidas', () => {
+  const { api } = harness();
+  const a = api.normalizeGame({ ...rawGame, id: 'a', updated_at: '2026-12-19T10:00:00Z' });
+  const b = api.normalizeGame({ ...rawGame, id: 'b', updated_at: '2026-12-21T10:00:00Z' });
+  const c = api.normalizeGame({ ...rawGame, id: 'c', updated_at: '2026-12-19T10:00:00Z' });
+  const d = api.normalizeGame({ ...rawGame, id: 'd', updated_at: null });
+  const sorted = api.sortByUpload([d, a, b, c]);
+  assert.equal(sorted.map(game => game.id).join(','), 'b,a,c,d');
 });
 
 test('normalizeGame descarta juegos sin id válido o sin título', () => {
