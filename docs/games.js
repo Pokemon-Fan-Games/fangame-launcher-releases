@@ -6,7 +6,7 @@
 // falla o no devuelve juegos, la sección entera se oculta sin errores. Todo el texto
 // de la API se inserta con textContent.
 (() => {
-  const API_URL = "https://makers-fangames-launcher.dpserver.es/api/v1/games/";
+  const API_URL = "https://makers.fangameslauncher.es/api/v1/games/";
   const PAGE_SIZE = 12;
   const FETCH_LIMIT = 100;
   const LAUNCH_DELAY_MS = 1500;

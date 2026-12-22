@@ -64,7 +64,7 @@
     <p data-i18n="api.scope.off">La API puede estar desactivada en algunas instancias del backend. En ese caso toda ruta responde <code>404</code> con un error JSON.</p>
 
     <h2 id="base" data-i18n="api.base.title">URL base</h2>
-    <p data-i18n="api.base.body">Todas las rutas cuelgan de <code>/api/v1/</code> en <code>https://makers-fangames-launcher.dpserver.es</code>.</p>
+    <p data-i18n="api.base.body">Todas las rutas cuelgan de <code>/api/v1/</code> en <code>https://makers.fangameslauncher.es</code>.</p>
 
     <h2 id="listado" data-i18n="api.list.title">Listado de juegos</h2>
     <p class="endpoint"><span class="method">GET</span> <code>/api/v1/games/</code></p>
@@ -79,7 +79,7 @@
       <div><dt><code>updated_since</code></dt><dd data-i18n="api.list.since">Fecha o fecha y hora ISO 8601, inclusiva. Sin zona horaria se asume UTC.</dd></div>
     </dl>
     <p data-i18n="api.list.invalid">Un valor no válido en cualquiera de ellos devuelve <code>400</code> con el código <code>invalid_query</code>.</p>
-    <pre class="code" tabindex="0" translate="no"><code>curl "https://makers-fangames-launcher.dpserver.es/api/v1/games/?development_state=on_hold&amp;limit=1"</code></pre>
+    <pre class="code" tabindex="0" translate="no"><code>curl "https://makers.fangameslauncher.es/api/v1/games/?development_state=on_hold&amp;limit=1"</code></pre>
     <pre class="code" tabindex="0" translate="no"><code>{
   "results": [
     {
@@ -102,10 +102,10 @@
       "planned_release_date": null,
       "latest_version": "0.7.2",
       "updated_at": "2026-11-14T18:42:07.311204+00:00",
-      "cover_url": "https://makers-fangames-launcher.dpserver.es/media/covers/marea-roja.png",
+      "cover_url": "https://makers.fangameslauncher.es/media/covers/marea-roja.png",
       "screenshots": [
-        "https://makers-fangames-launcher.dpserver.es/media/screenshots/marea-roja-1.png",
-        "https://makers-fangames-launcher.dpserver.es/media/screenshots/marea-roja-2.png"
+        "https://makers.fangameslauncher.es/media/screenshots/marea-roja-1.png",
+        "https://makers.fangameslauncher.es/media/screenshots/marea-roja-2.png"
       ]
     }
   ],
@@ -116,12 +116,12 @@
     <h2 id="detalle" data-i18n="api.detail.title">Detalle de un juego</h2>
     <p class="endpoint"><span class="method">GET</span> <code>/api/v1/games/{id}/</code></p>
     <p data-i18n="api.detail.body">Devuelve el mismo objeto que cada elemento de <code>results</code>. Si el <code>id</code> no existe o el juego no está aprobado, responde <code>404</code>.</p>
-    <pre class="code" tabindex="0" translate="no"><code>curl "https://makers-fangames-launcher.dpserver.es/api/v1/games/marea-roja/"</code></pre>
+    <pre class="code" tabindex="0" translate="no"><code>curl "https://makers.fangameslauncher.es/api/v1/games/marea-roja/"</code></pre>
 
     <h2 id="versiones" data-i18n="api.versions.title">Versiones de un juego</h2>
     <p class="endpoint"><span class="method">GET</span> <code>/api/v1/games/{id}/versions/</code></p>
     <p data-i18n="api.versions.body">Devuelve un array con todas las versiones públicas publicadas, demos incluidas, de la más reciente a la más antigua. No está paginado. Un juego sin versiones públicas devuelve <code>[]</code>.</p>
-    <pre class="code" tabindex="0" translate="no"><code>curl "https://makers-fangames-launcher.dpserver.es/api/v1/games/marea-roja/versions/"</code></pre>
+    <pre class="code" tabindex="0" translate="no"><code>curl "https://makers.fangameslauncher.es/api/v1/games/marea-roja/versions/"</code></pre>
     <pre class="code" tabindex="0" translate="no"><code>[
   {
     "version": "0.7.2",
@@ -142,7 +142,7 @@
     <h2 id="esquema" data-i18n="api.schema.title">Esquema OpenAPI</h2>
     <p class="endpoint"><span class="method">GET</span> <code>/api/v1/schema.json</code></p>
     <p data-i18n="api.schema.body">Documento OpenAPI 3.0.3 con las rutas, los parámetros y los esquemas de respuesta. Úsalo para generar un cliente o validar respuestas.</p>
-    <pre class="code" tabindex="0" translate="no"><code>curl "https://makers-fangames-launcher.dpserver.es/api/v1/schema.json"</code></pre>
+    <pre class="code" tabindex="0" translate="no"><code>curl "https://makers.fangameslauncher.es/api/v1/schema.json"</code></pre>
 
     <h2 id="campos" data-i18n="api.fields.title">Campos</h2>
     <h3 data-i18n="api.fields.game">Juego</h3>
@@ -182,7 +182,7 @@
       <li data-i18n="api.limits.sync"><strong>Sincronización.</strong> Recorre el listado completo con <code>cursor</code> la primera vez y guarda la hora de inicio. En las siguientes ejecuciones pide solo <code>updated_since=&lt;esa hora&gt;</code>. Si quieres comprobar un juego concreto, <code>ETag</code> y <code>If-None-Match</code> te ahorran la descarga cuando no ha cambiado.</li>
       <li data-i18n="api.limits.cors"><strong>CORS y métodos.</strong> Se aceptan <code>GET</code>, <code>HEAD</code> y <code>OPTIONS</code> desde cualquier origen (<code>Access-Control-Allow-Origin: *</code>). <code>HEAD</code> devuelve las cabeceras de <code>GET</code> sin cuerpo. Cualquier otro método responde <code>405</code> con <code>Allow</code>.</li>
     </ul>
-    <pre class="code" tabindex="0" translate="no"><code>curl -i -H 'If-None-Match: "3f9a…c1d2"' "https://makers-fangames-launcher.dpserver.es/api/v1/games/marea-roja/"
+    <pre class="code" tabindex="0" translate="no"><code>curl -i -H 'If-None-Match: "3f9a…c1d2"' "https://makers.fangameslauncher.es/api/v1/games/marea-roja/"
 
 HTTP/1.1 304 Not Modified
 ETag: "3f9a…c1d2"

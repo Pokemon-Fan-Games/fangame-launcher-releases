@@ -76,7 +76,7 @@ const rawGame = {
   status: 'beta',
   development_state: 'active',
   authors: ['Jorgefptdc', '  ', 7],
-  cover_url: 'https://makers-fangames-launcher.dpserver.es/media/covers/axon.webp',
+  cover_url: 'https://makers.fangameslauncher.es/media/covers/axon.webp',
 };
 
 // --- Normalización y datos ----------------------------------------------
@@ -169,7 +169,7 @@ test('deepLink solo construye el esquema para ids válidos', () => {
 
 test('listUrl pagina con limit y cursor codificado', () => {
   const { api } = harness();
-  assert.equal(api.listUrl(null), 'https://makers-fangames-launcher.dpserver.es/api/v1/games/?limit=12');
+  assert.equal(api.listUrl(null), 'https://makers.fangameslauncher.es/api/v1/games/?limit=12');
   const url = new URL(api.listUrl('InBva2Ei:abc-_123'));
   assert.equal(url.searchParams.get('limit'), '12');
   assert.equal(url.searchParams.get('cursor'), 'InBva2Ei:abc-_123');
