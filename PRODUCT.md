@@ -22,7 +22,7 @@ Es la superficie pública de presentación y distribución del launcher, separad
 
 ## Operating Context
 
-- Sitio estático sin build: HTML, CSS y JS servidos desde `docs/` en GitHub Pages bajo fangames-launcher.dpserver.es.
+- Sitio estático sin build: HTML, CSS y JS servidos desde `docs/` en GitHub Pages bajo fangameslauncher.es.
 - Bilingüe ES/EN resuelto en el cliente, con español por defecto y preferencia recordada; las traducciones viven en `docs/locales/en.js`.
 - Navegación por secciones en la portada (funciones, capturas, juegos, makers, descargas, FAQ) más páginas de novedades, API y privacidad.
 - Juegos: la portada lista el catálogo público (`GET /api/v1/games/`, páginas de 12 con `cursor`) en tarjetas con portada, nombre, estado y maker. El listado se ordena por fecha de subida (la más reciente primero) y «Ver más» pagina de 12 en 12 en el cliente. Un solo botón por tarjeta intenta abrir la ficha en el launcher (`fangame://game/<id>`, también en Android); si en 1,5 s la página no pierde foco ni visibilidad, el botón pasa a «Descargar» y enlaza a la sección de descargas. Si la API falla o devuelve vacío, la sección y su enlace de navegación se ocultan sin errores.

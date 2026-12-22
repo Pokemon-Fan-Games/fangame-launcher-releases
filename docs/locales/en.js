@@ -201,7 +201,7 @@ globalThis.FANGAME_EN = {
   "api.scope.no": "It does not offer downloads or download URLs, user data, private beta versions or counters (downloads, ratings, play time). Free-text fields are returned without any links the maker pasted into them.",
   "api.scope.off": "The API may be disabled on some backend instances. In that case every route answers <code>404</code> with a JSON error.",
   "api.base.title": "Base URL",
-  "api.base.body": "Every route lives under <code>/api/v1/</code> on <code>https://makers-fangames-launcher.dpserver.es</code>.",
+  "api.base.body": "Every route lives under <code>/api/v1/</code> on <code>https://makers.fangameslauncher.es</code>.",
   "api.list.title": "List games",
   "api.list.intro": "Returns games ordered by <code>id</code> (ascending), in pages. All parameters are optional and can be combined.",
   "api.list.limit": "Page size: 50 by default, 100 at most. A larger value is capped at 100; a non-numeric value or one below 1 returns <code>400</code>.",

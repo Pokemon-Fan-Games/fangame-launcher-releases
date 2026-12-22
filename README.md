@@ -29,4 +29,4 @@ Descarga únicamente los instaladores adjuntos a las Releases oficiales de este 
 
 ## API pública
 
-El catálogo (juegos, versiones y estado de desarrollo) tiene una API de solo lectura en JSON. Documentación: <https://fangames-launcher.dpserver.es/api.html>
+El catálogo (juegos, versiones y estado de desarrollo) tiene una API de solo lectura en JSON. Documentación: <https://fangameslauncher.es/api.html>
